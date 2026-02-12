@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Malva Restó · Cocina mediterránea</title>
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #fefcf7;
+            color: #2c3e2a;
+            line-height: 1.6;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 600;
+            letter-spacing: -0.01em;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1280px;
+            margin: 0 auto;
+        }
+
+        /* header */
+        header {
+            padding: 1.8rem 0;
+            border-bottom: 1px solid #eae2d7;
+            background: white;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            font-size: 2rem;
+            font-weight: 800;
+            font-family: 'Playfair Display', serif;
+            color: #3a5e3a;
+            letter-spacing: -0.02em;
+        }
+
+        .logo span {
+            color: #b68b5b;
+        }
+
+        nav {
+            display: flex;
+            gap: 2.5rem;
+            font-weight: 500;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #2c3e2a;
+            font-size: 1.05rem;
+            transition: 0.2s;
+            border-bottom: 2px solid transparent;
+            padding-bottom: 0.3rem;
+        }
+
+        nav a:hover {
+            border-bottom-color: #b68b5b;
+        }
+
+        /* hero */
+        .hero {
+            background: linear-gradient(rgba(25, 40, 20, 0.6), rgba(25, 40, 20, 0.7)), 
+                        url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?q=80&w=2070&auto=format&fit=crop') center/cover no-repeat;
+            color: white;
+            padding: 6rem 0;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            text-shadow: 0 4px 12px rgba(0,0,0,0.2);
+        }
+
+        .hero p {
+            font-size: 1.4rem;
+            max-width: 700px;
+            margin: 0 auto 2rem;
+            font-weight: 300;
+            opacity: 0.95;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: #b68b5b;
+            color: white;
+            padding: 0.9rem 2.5rem;
+            border-radius: 40px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: 0.2s;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 8px 18px rgba(0,0,0,0.1);
+        }
+
+        .btn:hover {
+            background-color: #9e7447;
+            transform: scale(1.02);
+        }
+
+        /* sección historia */
+        .historia {
+            padding: 5rem 0;
+            background: white;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .historia h2, .menu h2, .galeria h2, .reservas h2, .contacto h2 {
+            font-size: 2.5rem;
+            color: #3a5e3a;
+            margin-bottom: 1.2rem;
+            position: relative;
+        }
+
+        .historia h2:after, .menu h2:after, .galeria h2:after, .reservas h2:after, .contacto h2:after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 3px;
+            background: #b68b5b;
+            margin-top: 0.5rem;
+        }
+
+        .historia-img img {
+            width: 100%;
+            border-radius: 28px;
+            box-shadow: 0 25px 35px -10px rgba(0,0,0,0.1);
+        }
+
+        /* menú */
+        .menu {
+            background-color: #faf5ed;
+            padding: 5rem 0;
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2.5rem;
+            margin-top: 3rem;
+        }
+
+        .categoria h3 {
+            font-size: 1.8rem;
+            color: #2c3e2a;
+            border-bottom: 2px solid #b68b5b;
+            display: inline-block;
+            padding-bottom: 0.3rem;
+            margin-bottom: 1.8rem;
+        }
+
+        .plato {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 1.2rem;
+        }
+
+        .plato-nombre {
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+
+        .plato-desc {
+            color: #5e6e5a;
+            font-size: 0.95rem;
+            margin-top: 0.2rem;
+        }
+
+        .plato-precio {
+            font-weight: 700;
+            color: #3a5e3a;
+            font-size: 1.2rem;
+        }
+
+        /* galería */
+        .galeria {
+            padding: 5rem 0;
+            background: white;
+        }
+
+        .galeria-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.5rem;
+            margin-top: 2.5rem;
+        }
+
+        .galeria-item {
+            height: 260px;
+            border-radius: 18px;
+            overflow: hidden;
+            box-shadow: 0 12px 20px -8px rgba(0,0,0,0.08);
+        }
+
+        .galeria-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: 0.4s;
+        }
+
+        .galeria-item:hover img {
+            transform: scale(1.05);
+        }
+
+        /* reservas */
+        .reservas {
+            background: linear-gradient(to right, #2c3e2a, #3a5e3a);
+            color: white;
+            padding: 4rem 0;
+        }
+
+        .reservas .container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .reservas h2 {
+            color: white;
+        }
+
+        .reservas h2:after {
+            background: #f5d7b3;
+        }
+
+        .btn-light {
+            background: white;
+            color: #2c3e2a;
+            font-weight: 700;
+        }
+
+        .btn-light:hover {
+            background: #f5f0e6;
+        }
+
+        /* contacto */
+        .contacto {
+            padding: 5rem 0;
+            background: #fefcf7;
+        }
+
+        .contacto-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            margin-top: 2rem;
+        }
+
+        .info-item {
+            display: flex;
+            align-items: center;
+            gap: 1.2rem;
+            margin-bottom: 1.8rem;
+        }
+
+        .info-item i {
+            font-size: 1.8rem;
+            color: #b68b5b;
+            width: 40px;
+        }
+
+        .mapa {
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 18px 30px -8px rgba(0,0,0,0.1);
+        }
+
+        footer {
+            background: #1e2a1e;
+            color: #ddd;
+            text-align: center;
+            padding: 2.5rem 0;
+            font-size: 0.95rem;
+        }
+
+        @media (max-width: 900px) {
+            .grid-2, .contacto-grid {
+                grid-template-columns: 1fr;
+            }
+            .hero h1 { font-size: 2.8rem; }
+            .galeria-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            nav {
+                display: none; /* versión móvil se simplifica */
+            }
+        }
+
+        @media (max-width: 600px) {
+            .hero h1 { font-size: 2.2rem; }
+            .hero p { font-size: 1.1rem; }
+            .galeria-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container header-content">
+            <div class="logo">MALVA <span>RESTÓ</span></div>
+            <nav>
+                <a href="#historia">Historia</a>
+                <a href="#menu">Carta</a>
+                <a href="#galeria">Galería</a>
+                <a href="#contacto">Contacto</a>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container">
+            <h1>Malva Restó</h1>
+            <p>Cocina mediterránea con raíces · Producto local y temporada</p>
+            <a href="#reservas" class="btn">Reservar mesa</a>
+            <p style="margin-top: 2rem; font-size: 1rem; opacity: 0.9;">
+                <i class="fas fa-clock"></i> Jueves 11:00 – 23:30 · Viernes a domingo 12:00 – 00:00
+            </p>
+        </div>
+    </section>
+
+    <section id="historia" class="historia">
+        <div class="container grid-2">
+            <div>
+                <h2>Nuestra historia</h2>
+                <p style="font-size: 1.2rem; margin-bottom: 1.5rem; color: #4a5e48;">Desde 2018, un rincón donde el producto y el cariño se encuentran.</p>
+                <p style="margin-bottom: 1rem;">Malva Restó nace del deseo de recuperar los sabores de la huerta y el mar, con recetas que hablan de tradición pero miran al presente. Aquí cada ingrediente se respeta, cada plato se piensa.</p>
+                <p>Nos gusta recibirte como en casa, con luz cálida, vino natural y una mesa que invita a quedarse. Porque comer es mucho más que alimentarse.</p>
+            </div>
+            <div class="historia-img">
+                <img src="https://images.unsplash.com/photo-1600891964599-f61ba0e24092?q=80&w=2070&auto=format&fit=crop" alt="Interior del restaurante">
+            </div>
+        </div>
+    </section>
+
+    <section id="menu" class="menu">
+        <div class="container">
+            <h2>Nuestra carta</h2>
+            <p style="font-size: 1.2rem; max-width: 700px;">Producto de cercanía, recetas de siempre con un toque atlántico.</p>
+            <div class="menu-grid">
+                <div class="categoria">
+                    <h3>Entrantes</h3>
+                    <div class="plato">
+                        <div>
+                            <div class="plato-nombre">Croquetas de puchero</div>
+                            <div class="plato-desc">bechamel casera, jamón ibérico</div>
+                        </div>
+                        <div class="plato-precio">9,50€</div>
+                    </div>
+                    <div class="plato">
+                        <div>
+                            <div class="plato-nombre">Chipirones a la plancha</div>
+                            <div class="plato-desc">con aliño de cítricos y salicornia</div>
+                        </div>
+                        <div class="plato-precio">12,80€</div>
+                    </div>
+                    <div class="plato">
+                        <div>
+                            <div class="plato-nombre">Tomate de pena</div>
+                            <div class="plato-desc">con ventresca y olivada</div>
+                        </div>
+                        <div class="plato-precio">11,50€</div>
+                    </div>
+                </div>
+                <div class="categoria">
+                    <h3>Principales</h3>
+                    <div class="plato">
+                        <div>
+                            <div class="plato-nombre">Arroz meloso de lubina</div>
+                            <div class="plato-desc">fumet de roca, alioli de azafrán</div>
+                        </div>
+                        <div class="plato-precio">18,90€</div>
+                    </div>
+                    <div class="plato">
+                        <div>
+                            <div class="plato-nombre">Presa ibérica</div>
+                            <div class="plato-desc">con puré de boniato y demi-glace</div>
+                        </div>
+                        <div class="plato-precio">19,50€</div>
+                    </div>
+                    <div class="plato">
+                        <div>
+                            <div class="plato-nombre">Risotto de setas</div>
+                            <div class="plato-desc">parmesano, trufa de temporada</div>
+                        </div>
+                        <div class="plato-precio">16,50€</div>
+                    </div>
+                </div>
+                <div class="categoria">
+                    <h3>Postres</h3>
+                    <div class="plato">
+                        <div>
+                            <div class="plato-nombre">Tarta de queso</div>
+                            <div class="plato-desc">horno vasco, coulis de frutos rojos</div>
+                        </div>
+                        <div class="plato-precio">7,50€</div>
+                    </div>
+                    <div class="plato">
+                        <div>
+                            <div class="plato-nombre">Torrija de brioche</div>
+                            <div class="plato-desc">helado de leche quemada</div>
+                        </div>
+                        <div class="plato-precio">8,20€</div>
+                    </div>
+                    <div class="plato">
+                        <div>
+                            <div class="plato-nombre">Cítricos con sorbete</div>
+                            <div class="plato-desc">hierbabuena y aceite de oliva</div>
+                        </div>
+                        <div class="plato-precio">6,90€</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="galeria" class="galeria">
+        <div class="container">
+            <h2>Galería</h2>
+            <p style="font-size: 1.2rem; margin-bottom: 1rem;">El ambiente, los platos, la esencia.</p>
+            <div class="galeria-grid">
+                <div class="galeria-item">
+                    <img src="https://images.unsplash.com/photo-1544025162-d76694265947?q=80&w=2069&auto=format&fit=crop" alt="Plato de arroz">
+                </div>
+                <div class="galeria-item">
+                    <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?q=80&w=2070&auto=format&fit=crop" alt="Interior acogedor">
+                </div>
+                <div class="galeria-item">
+                    <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?q=80&w=1974&auto=format&fit=crop" alt="Vista del comedor">
+                </div>
+                <div class="galeria-item">
+                    <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?q=80&w=2070&auto=format&fit=crop" alt="Tapa de cocina">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="reservas" class="reservas">
+        <div class="container">
+            <div>
+                <h2>Reserva tu mesa</h2>
+                <p style="font-size: 1.2rem; margin-top: 0.5rem;">Aforo limitado · Te esperamos</p>
+            </div>
+            <div>
+                <a href="tel:+34900123456" class="btn btn-light"><i class="fas fa-phone-alt"></i> Llamar</a>
+                <a href="#" class="btn" style="background: #b68b5b; margin-left: 1rem;"><i class="fas fa-calendar-check"></i> Reserva online</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="contacto" class="contacto">
+        <div class="container">
+            <h2>Contacto</h2>
+            <div class="contacto-grid">
+                <div>
+                    <div class="info-item">
+                        <i class="fas fa-map-pin"></i>
+                        <div>
+                            <h4>Dirección</h4>
+                            <p style="font-size: 1.1rem;">Calle del Mediterráneo, 27<br>28001 Madrid</p>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <i class="fas fa-phone"></i>
+                        <div>
+                            <h4>Teléfono</h4>
+                            <p style="font-size: 1.1rem;">+34 912 345 678</p>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <i class="fas fa-envelope"></i>
+                        <div>
+                            <h4>Email</h4>
+                            <p style="font-size: 1.1rem;">hola@malvaresto.com</p>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <i class="fas fa-clock"></i>
+                        <div>
+                            <h4>Horario</h4>
+                            <p style="font-size: 1.1rem;">Jueves 11:00–23:30<br>Vie–Sáb 12:00–00:00 · Dom 12:00–17:00</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="mapa">
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3037.042345678901!2d-3.703687484602!3d40.416775379315!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xd42287f3e2b1b9b%3A0x8c9f5a3a3a3a3a3a!2sMadrid!5e0!3m2!1ses!2ses!4v1700000000000!5m2!1ses!2ses" width="100%" height="300" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="logo" style="color: white; margin-bottom: 1rem; font-size: 1.8rem;">MALVA <span style="color: #dbb88c;">RESTÓ</span></div>
+            <p style="margin-bottom: 0.8rem;">Cocina mediterránea · Madrid</p>
+            <p style="opacity: 0.7;">© 2026 Malva Restó. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+</body>
+</html>
